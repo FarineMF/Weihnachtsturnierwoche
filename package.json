@@ -1,0 +1,10 @@
+{
+  "name": "unisport-weihnachtsturnier",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Turnier-Tool der UNI:Sport Weihnachtsturnierwoche – Spielplan, Ergebnisse, Tabellen, Handy- und Stelen-Ansicht",
+  "dependencies": {
+    "@netlify/blobs": "^10.0.0"
+  }
+}
