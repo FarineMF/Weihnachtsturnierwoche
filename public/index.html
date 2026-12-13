@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8" data-keep>
-<meta name="viewport" content="width=device-width, initial-scale=1" data-keep>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" data-keep>
 <meta name="theme-color" content="#9FBBD8" data-keep>
 <title data-keep>UNI:Sport · Weihnachtsturnierwoche</title>
 <meta name="claude:search" content="Turnier-Tool für eine Weihnachtsturnierwoche im Hochschulsport: Sportarten, Teams, Spielplan, Ergebnisse und automatisch berechnete Tabellen pflegen. Dazu eine Live-Anzeige fürs Handy und eine rotierende, per Touch bedienbare Folienansicht für eine Hochkant-Werbestele mit QR-Code." data-keep>
@@ -48,49 +48,91 @@ button{cursor:pointer}
 .tbl td:last-child,.tbl th:last-child{padding-right:.8em}
 
 /* ---------- Handy / Web ---------- */
-.mob{max-width:820px;margin:0 auto;min-height:100vh;padding-bottom:2em}
+.mob{max-width:720px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .phone.framed{max-width:420px;margin:3.2em auto 2em;border-radius:1.6em;overflow:hidden;box-shadow:0 20px 60px rgba(34,50,74,.35)}
 .phone.framed .mob{min-height:780px}
-.mob-head{display:flex;align-items:center;gap:1em;padding:1.1em 1.1em 1em;background:var(--base)}
-.mob-head .lg{height:4.6em;flex:none}
-.mob-head h1{margin:0;font-size:1.45em;line-height:1.1;font-weight:700}
-.mob-head p{margin:.25em 0 0;font-size:.9em}
-.mob-tabs{position:sticky;top:0;z-index:5;display:flex;gap:.25em;padding:.5em .6em;background:var(--band);overflow-x:auto;box-shadow:0 1px 0 var(--line)}
-.mob-tabs button{flex:1 0 auto;border:0;background:transparent;padding:.6em .8em;border-radius:2em;font-weight:700;color:var(--ink);white-space:nowrap;min-height:44px}
-.mob-tabs button.on{background:var(--navy);color:#fff}
-.chips{display:flex;gap:.4em;overflow-x:auto;padding:.8em .9em .2em;scrollbar-width:none}
+.mob-head{display:flex;align-items:center;gap:.8em;padding:calc(.8em + env(safe-area-inset-top)) 1em .8em;background:var(--base)}
+.mob-head .lg{height:3.1em;flex:none}
+.mob-head .tt{flex:1}
+.mob-head h1{margin:0;font-size:1.2em;line-height:1.15;font-weight:700;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+.mob-head p{margin:.15em 0 0;font-size:.85em}
+.live-pill{flex:none;display:inline-flex;align-items:center;gap:.1em;background:var(--white);font-size:.78em;font-weight:700;padding:.3em .65em;border-radius:2em}
+.chipbar{position:sticky;top:0;z-index:5;background:var(--base);padding-bottom:.4em;box-shadow:0 6px 10px -8px rgba(34,50,74,.35)}
+.chips{display:flex;gap:.4em;overflow-x:auto;padding:.5em 1em .1em;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
-.chips button{flex:0 0 auto;border:0;background:var(--band);padding:.5em .85em;border-radius:2em;font-size:.9em;white-space:nowrap;min-height:40px}
+.chips button{flex:0 0 auto;border:0;background:var(--white);padding:.5em .9em;border-radius:2em;font-size:.9em;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center;gap:.35em;color:var(--ink)}
+.chips button .ico{color:var(--c,var(--navy))}
 .chips button.on{background:var(--navy);color:#fff;font-weight:700}
-.mob-main{padding:.4em .9em}
-.note{margin:.8em .9em 0;padding:.75em .9em;border-radius:.7em;background:var(--white);font-size:.92em;line-height:1.45}
-.note .more{color:var(--magT);text-decoration:underline}
+.chips button.on .ico{color:#fff}
+.chips.days button{background:var(--band);font-size:.85em;min-height:36px}
+.chips.days button.on{background:var(--mag)}
+.mob-main{flex:1;padding:.6em 1em 1em}
+.note{position:relative;margin:.2em 0 .6em;padding:.75em 2.6em .75em .9em;border-radius:.8em;background:var(--white);font-size:.9em;line-height:1.45;border-left:.3em solid var(--mag)}
+.note .x{position:absolute;top:.2em;right:.2em;width:40px;height:40px;border:0;background:transparent;font-size:1.4em;color:var(--mut)}
 .sec{margin:1.1em 0 .4em}
-.sec h3{font-size:.95em;font-weight:700;margin:0 0 .5em}
-.dayhead{font-size:1.2em;margin:1.2em 0 .5em}
-.empty{color:var(--ink);font-size:.92em;padding:.8em;background:var(--band);border-radius:.7em}
-.champ{display:flex;justify-content:space-between;align-items:center;gap:.6em;padding:.75em .9em;border-radius:.7em;background:var(--white);border:2px solid var(--mag);margin-bottom:.4em;font-weight:700}
+.sec h3{font-size:.95em;font-weight:700;margin:0 0 .55em;display:flex;align-items:center;gap:.35em}
+.dayhead{margin:1.3em 0 .6em}
+.dayhead .dlabel{display:inline-block;font-size:.78em;font-weight:700;background:var(--navy);color:#fff;padding:.2em .6em;border-radius:.4em}
+.dayhead h2{margin:.3em 0 0;font-size:1.3em}
+.daysub{font-size:1.05em;margin:1.2em 0 .5em}
+.empty{color:var(--ink);font-size:.92em;padding:.9em;background:var(--band);border-radius:.8em;line-height:1.45}
+.tip{margin:1.4em 0 .4em;font-size:.88em;line-height:1.45;background:var(--band);padding:.8em .9em;border-radius:.8em;display:flex;gap:.5em;align-items:flex-start}
+.tip.small{margin:.3em 0 .8em;padding:.6em .8em;font-size:.82em}
+.tip .ico{color:var(--magT);flex:none;margin-top:.1em}
+.champ{display:flex;justify-content:space-between;align-items:center;gap:.6em;padding:.75em .9em;border-radius:.8em;background:var(--white);border:2px solid var(--mag);margin-bottom:.4em;font-weight:700}
 .champ b{color:var(--magT);text-align:right}
-.spcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.5em}
-.spc{background:var(--white);border-radius:.8em;padding:.75em;border-top:.3em solid var(--c)}
-.spc .ic{font-size:1.6em}
-.spc b{display:block;margin:.2em 0}
-.spc span{display:block;font-size:.82em;color:var(--mut)}
-.sport-block{margin:1em 0 1.6em}
+.spcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.5em}
+.spc{display:flex;align-items:center;gap:.6em;background:var(--white);border:0;border-radius:.8em;padding:.7em;text-align:left;color:var(--ink);box-shadow:inset .25em 0 0 var(--c);min-height:56px}
+.spc .ic{width:2.4em;height:2.4em;display:grid;place-items:center;border-radius:.6em;background:var(--band);font-size:1.3em;flex:none}
+.spc .t{display:flex;flex-direction:column;min-width:0}
+.spc b{font-size:.98em}
+.spc .t span{font-size:.8em;color:var(--mut)}
+/* Spiel im App-Stil: Teams untereinander, Ergebnis rechts */
+.mm{display:grid;grid-template-columns:3.3em minmax(0,1fr);gap:.1em .7em;background:var(--white);border-radius:.8em;padding:.6em .8em .55em .6em;margin-bottom:.45em;box-shadow:inset .25em 0 0 var(--c)}
+.mm-t{grid-row:span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:1px solid var(--line);padding-right:.5em;line-height:1.2;font-variant-numeric:tabular-nums}
+.mm-t b{font-size:1em}
+.mm-t small{font-size:.72em;color:var(--mut)}
+.mm-t .badge-live{margin:0;animation:pulse 1.6s infinite}
+.mm-teams{display:flex;flex-direction:column;gap:.15em}
+.mm-r{display:flex;align-items:center;justify-content:space-between;gap:.6em;font-weight:700;line-height:1.25}
+.mm-r .n{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+.mm-r .sc{min-width:1.6em;text-align:right;font-variant-numeric:tabular-nums;font-size:1.05em}
+.mm-r.lose{color:var(--mut);font-weight:400}
+.mm-r.ph{color:var(--mut);font-weight:400}
+.mm-r.win .sc{color:var(--magT)}
+.mm.live .mm-r .sc{color:var(--mag)}
+.mm-x{grid-column:2;font-size:.74em;color:var(--mut);display:flex;flex-wrap:wrap;gap:.1em .3em;align-items:center}
+.mm-x .ico{width:1.2em;height:1.2em}
+.mm.isfav{box-shadow:inset .25em 0 0 var(--c),0 0 0 2px var(--mag)}
+.fs{width:.95em;height:.95em;color:var(--mag);margin-right:.25em;vertical-align:-.1em;fill:var(--mag)}
+.morebtn{display:block;width:100%;border:0;background:var(--band);border-radius:.8em;padding:.8em;font-weight:700;color:var(--ink);min-height:44px}
+.tbl.mt td{padding:.6em .3em}
+.tbl.mt tbody tr{cursor:pointer}
+.tbl.mt tr.fav td{background:#FCE8F4}
+.tbl.mt .sun{white-space:nowrap;color:var(--mut);font-size:.85em}
+.sport-block{margin:.6em 0 1.6em}
 .sport-title{display:flex;align-items:center;gap:.6em;margin:.4em 0 .7em}
-.sport-title .ic{font-size:1.6em;width:1.8em;height:1.8em;display:grid;place-items:center;border-radius:.4em;background:var(--white);box-shadow:inset 0 -.2em 0 var(--c)}
-.sport-title h2{margin:0;font-size:1.25em}
-.sport-title p{margin:.1em 0 0;font-size:.84em;color:var(--mut)}
-.sportcard{background:var(--white);border-radius:.9em;padding:1em;margin-bottom:.8em;border-left:.3em solid var(--c)}
+.sport-title .ic{font-size:1.4em;width:2em;height:2em;display:grid;place-items:center;border-radius:.5em;background:var(--white);flex:none}
+.sport-title h2{margin:0;font-size:1.2em}
+.sport-title p{margin:.1em 0 0;font-size:.82em;color:var(--mut)}
+.sportcard{background:var(--white);border-radius:.9em;padding:1em;margin-bottom:.8em;box-shadow:inset .3em 0 0 var(--c)}
+.sportcard .sport-title{margin-top:0}
 .sportcard .sport-title .ic{background:var(--band)}
 .sportcard p{margin:.6em 0 0;font-size:.92em;line-height:1.45}
-.sportcard details{margin-top:.6em;font-size:.9em}
-.sportcard summary{cursor:pointer;color:var(--mut)}
-.sportcard ul{margin:.4em 0 0;padding-left:1.2em;line-height:1.6}
+.sc-act{display:flex;gap:.9em;align-items:center;flex-wrap:wrap;margin-top:.5em}
+.mini{border:0;background:var(--navy);color:#fff;border-radius:2em;padding:.5em 1em;font-weight:700;min-height:40px}
+.sportcard details{margin-top:.7em;font-size:.9em}
+.sportcard summary{cursor:pointer;color:var(--mut);min-height:32px}
+.sportcard ul{margin:.4em 0 0;padding-left:1.2em;line-height:1.7}
 .more{color:var(--magT);font-weight:700;text-decoration:none;white-space:nowrap}
-.mob-foot{text-align:center;color:var(--ink);font-size:.78em;margin-top:2em;display:flex;flex-direction:column;align-items:center;gap:.6em}
-.mob-foot .lg{height:2.6em}
-
+.note .more{text-decoration:underline}
+.mob-foot{text-align:center;color:var(--ink);font-size:.75em;padding:1.2em 1em;display:flex;flex-direction:column;gap:.3em}
+.mob-tabs{position:sticky;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);background:var(--white);box-shadow:0 -1px 0 var(--line),0 -6px 16px rgba(34,50,74,.08);padding:.3em .3em calc(.3em + env(safe-area-inset-bottom))}
+.mob-tabs button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:.15em;padding:.45em .2em;min-height:54px;color:var(--mut);font-size:.72em;font-weight:700;border-radius:.7em}
+.mob-tabs button .ico{width:1.9em;height:1.9em}
+.mob-tabs button.on{color:var(--mag)}
+.mob-tabs button.on .ico{background:#FCE8F4;border-radius:.6em;padding:.15em;width:2.4em}
+@media (min-width:721px){.mob-head{padding-top:1.2em}.mob-head .lg{height:4em}.mob-head h1{font-size:1.5em}}
 /* ---------- Stele (Touch) ---------- */
 html.stele-mode{font-size:min(2.25vw,1.27vh)}
 body.v-stele{overflow:hidden;user-select:none;-webkit-user-select:none}
@@ -227,7 +269,23 @@ body.v-admin{background:var(--band);color:var(--ink)}
 .login input{font-size:1.4em!important;text-align:center;letter-spacing:.3em}
 .err{color:#B3261E;font-weight:700;min-height:1.2em;margin:0}
 .toast{position:fixed;bottom:1.2em;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:.6em 1.1em;border-radius:.6em;font-weight:700;z-index:99;box-shadow:0 6px 20px rgba(0,0,0,.3)}
-@media (max-width:640px){.trow{grid-template-columns:minmax(0,1fr) 4.5em auto}.mob-head{flex-direction:column;align-items:flex-start;gap:.5em}.mob-head .lg{height:3.6em}.mob-head h1{font-size:1.5em}.mr{grid-template-columns:2.9em minmax(0,1fr) auto minmax(0,1fr);gap:.15em .45em;padding:.6em .55em}.mr-s{min-width:3em;padding:.15em .3em}.mc-game{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);row-gap:.5em}.mc-game .side{grid-column:1/-1}.mc-game .score{width:100%;max-width:5em;font-size:1.5em}.mc-game>.score:first-of-type{justify-self:end}.mc-game .colon{padding-top:.5em;font-size:1.3em}.adm-top{padding:.7em .8em}.mc-top .sp{margin-left:0}}
+@media (max-width:640px){.trow{grid-template-columns:minmax(0,1fr) 4.5em auto}.mr{grid-template-columns:2.9em minmax(0,1fr) auto minmax(0,1fr);gap:.15em .45em;padding:.6em .55em}.mr-s{min-width:3em;padding:.15em .3em}.mc-game{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);row-gap:.5em}.mc-game .side{grid-column:1/-1}.mc-game .score{width:100%;max-width:5em;font-size:1.5em}.mc-game>.score:first-of-type{justify-self:end}.mc-game .colon{padding-top:.5em;font-size:1.3em}.adm-top{padding:.7em .8em}.mc-top .sp{margin-left:0}}
+
+/* ---------- Icons ---------- */
+.ico{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.22em;flex:none}
+.ic .ico,.st-nav button span .ico{width:1em;height:1em;vertical-align:0;display:block}
+.ic,.st-nav button span{color:var(--c,var(--navy))}
+.st-nav button.on span{color:#fff}
+.st-card .ic{width:4.2rem;height:4.2rem;display:grid;place-items:center;border-radius:1rem;background:var(--band);font-size:2.6rem;flex:none}
+.st-cards.big .st-card .ic{width:5rem;height:5rem;font-size:3.1rem}
+.sport-title .ic,.st-sh .ic{color:var(--c)}
+.champ .ico,.st-champ .ico,.st-card em .ico,.sec h3 .ico{color:var(--magT)}
+.mr-x .ico{width:1.25em;height:1.25em;color:var(--ink)}
+.chips button .ico{color:currentColor}
+.btn .ico,.box h3 .ico,summary .ico{color:var(--mag);margin-right:.15em}
+.adm-views .btn{display:inline-flex;align-items:center;gap:.35em}
+.emo{font-size:1em;line-height:1}
+body.v-mobile .toast{bottom:calc(5.2em + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -2517,13 +2575,13 @@ function demo(){
     slideSeconds:12,qrUrl:'',qrText:'Spielplan, Tabellen & Ergebnisse live aufs Handy',
     info:'🎉 Sportlerparty: Mi. 16.12. ab 22 Uhr im Foyer der Aueparkhalle (Damaschkestraße 25). Tickets gibt’s erstmals im Onlineshop.',
     infoUrl:'https://pretix.eu/Sportlerparty/tickets26/'},sports:[],teams:[],matches:[]};
-  function S(id,icon,name,date,loc,label,pw,pd,pl,color,slug){db.sports.push({id:id,icon:icon,name:name,date:date,time:'ab 17:00',loc:loc,label:label,pw:pw,pd:pd,pl:pl,color:color,desc:'',url:base+slug+'.html'})}
-  S('fus','⚽','Fußball Mixed','2026-12-14','Aueparkhalle','Tore',3,1,0,'#C80A85','Fussball');
-  S('rou','🟡','Roundnet','2026-12-14','Task-Halle','Punkte',2,1,0,'#22324A','Roundnet');
-  S('vol','🏐','Volleyball','2026-12-15','Aueparkhalle','Sätze',2,1,0,'#C80A85','Volleyball');
-  S('bad','🏸','Badminton','2026-12-15','Task-Halle','Sätze',2,1,0,'#22324A','Badminton');
-  S('abt','🎯','Abtreffball','2026-12-16','Aueparkhalle','Punkte',2,1,0,'#C80A85','Abtreffball');
-  S('ult','🥏','Ultimate Frisbee','2026-12-16','Task-Halle','Punkte',2,1,0,'#22324A','Ultimate_Frisbee');
+  function S(id,ic,name,date,loc,label,pw,pd,pl,color,slug){db.sports.push({id:id,icon:ic,name:name,date:date,time:'ab 17:00',loc:loc,label:label,pw:pw,pd:pd,pl:pl,color:color,desc:'',url:base+slug+'.html'})}
+  S('fus','fussball','Fußball Mixed','2026-12-14','Aueparkhalle','Tore',3,1,0,'#C80A85','Fussball');
+  S('rou','roundnet','Roundnet','2026-12-14','Task-Halle','Punkte',2,1,0,'#22324A','Roundnet');
+  S('vol','volleyball','Volleyball','2026-12-15','Aueparkhalle','Sätze',2,1,0,'#C80A85','Volleyball');
+  S('bad','badminton','Badminton','2026-12-15','Task-Halle','Sätze',2,1,0,'#22324A','Badminton');
+  S('abt','abtreffball','Abtreffball','2026-12-16','Aueparkhalle','Punkte',2,1,0,'#C80A85','Abtreffball');
+  S('ult','frisbee','Ultimate Frisbee','2026-12-16','Task-Halle','Punkte',2,1,0,'#22324A','Ultimate_Frisbee');
   db.updated=new Date().toISOString();
   return db;
 }
@@ -2584,6 +2642,37 @@ function roundLabel(m){
   var t=team(m.home)||team(m.away);var g=t&&t.group;return g?'Gruppe '+g:'Gruppenphase';
 }
 
+/* ---------- Icons (eigene Linien-Icons, offline) ---------- */
+var ICONS={
+  fussball:'<circle cx="12" cy="12" r="9.5"/><path d="M12 7l4.3 3.1-1.6 5H9.3l-1.6-5z" fill="currentColor"/><path d="M12 7V2.6M16.3 10.1l4.6-1.4M14.7 15.1l2.7 4M9.3 15.1l-2.7 4M7.7 10.1L3.1 8.7"/>',
+  roundnet:'<circle cx="12" cy="5.2" r="2.6"/><ellipse cx="12" cy="15" rx="9" ry="3.2"/><path d="M6.5 13.2l11 3.6M17.5 13.2l-11 3.6"/><path d="M5 17.6l-1.2 3.6M19 17.6l1.2 3.6M12 18.2v3.3"/>',
+  volleyball:'<circle cx="12" cy="12" r="9.5"/><path d="M12 12c.4-3.9 2.1-7 4.9-8.8"/><path d="M12 12c-3.6 1.6-7.1 1.6-9.4.3"/><path d="M12 12c3.2 2.3 5 5.4 5.2 8.6"/><path d="M7.2 3.8c2.6 2 4.3 4.9 4.8 8.2"/><path d="M21.2 9.6c-2.8.9-6 .6-9.2-1"/>',
+  badminton:'<path d="M9 14.6L5 4.8a13 13 0 0 1 14 0l-4 9.8"/><path d="M10.4 14.6L9.2 4.2M13.6 14.6l1.2-10.4M12 14.6V3.7"/><path d="M9 14.6h6v1.6a3 3 0 0 1-6 0z"/>',
+  abtreffball:'<circle cx="15" cy="12" r="6.5"/><path d="M11.3 6.8c1.8 1.5 2.7 3.2 2.7 5.2s-.9 3.7-2.7 5.2"/><path d="M2.5 8.5h5M1.8 12h4.6M2.5 15.5h5"/>',
+  frisbee:'<ellipse cx="13" cy="10" rx="9" ry="4" transform="rotate(-14 13 10)"/><path d="M4.4 12.4c.9 2.2 4.8 3.2 9.2 2.1 4.3-1.1 7.5-3.6 7.3-5.9"/><path d="M1.8 18.5h4.5M3.6 21.5h4.5"/>',
+  basketball:'<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5v19M5.3 5.3c2.7 2.7 2.7 10.7 0 13.4M18.7 5.3c-2.7 2.7-2.7 10.7 0 13.4"/>',
+  tischtennis:'<circle cx="10" cy="10" r="6.5"/><path d="M14.6 14.6l5.4 5.4"/><circle cx="19.2" cy="5" r="1.9"/>',
+  pokal:'<path d="M8 3.5h8V9a4 4 0 0 1-8 0z"/><path d="M8 5.5H5a3 3 0 0 0 3 4.5M16 5.5h3a3 3 0 0 1-3 4.5"/><path d="M12 13v3.5M9 20.5h6M10 16.5h4v4h-4z"/>',
+  uebersicht:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>',
+  stern:'<path d="M12 2.8l2.1 6.1h6.4l-5.2 3.8 2 6.2L12 15.1l-5.3 3.8 2-6.2-5.2-3.8h6.4z"/>',
+  handy:'<rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M10.5 18.5h3"/>',
+  stele:'<rect x="7" y="2.5" width="10" height="16" rx="1.5"/><path d="M12 18.5v3M8.5 21.5h7"/>',
+  link:'<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/>',
+  download:'<path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5M4 19.5h16"/>',
+  speichern:'<path d="M5 3.5h11l3.5 3.5v13.5h-15z"/><path d="M8 3.5v5h7v-5M8 20.5v-6h8v6"/>',
+  neu:'<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20.5 3.5v4.5H16"/>',
+  kalender:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor" stroke="none"/>',
+  liste:'<path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.8" cy="6.5" r="1.2"/><circle cx="4.8" cy="12" r="1.2"/><circle cx="4.8" cy="17.5" r="1.2"/>',
+  tabelle:'<rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 9h17M3.5 14.5h17M9.5 9v11"/>',
+  zauber:'<path d="M4 20l11-11M14 4v3M12.5 5.5h3M19 9v2.5M17.8 10.2h2.5M18 3.5l.8.8"/>'
+};
+var ICON_LABEL={fussball:'Fußball',roundnet:'Roundnet',volleyball:'Volleyball',badminton:'Badminton',abtreffball:'Abtreffball / Völkerball',frisbee:'Ultimate Frisbee',basketball:'Basketball',tischtennis:'Tischtennis',pokal:'Pokal (allgemein)',stern:'Stern (allgemein)'};
+var EMOJI_ICON={'⚽':'fussball','🟡':'roundnet','🏐':'volleyball','🏸':'badminton','🎯':'abtreffball','🥏':'frisbee','🏀':'basketball','🏓':'tischtennis','🏆':'pokal','🏅':'pokal'};
+function icon(k,cls){k=EMOJI_ICON[k]||k;var p=ICONS[k];
+  if(!p)return k?'<span class="emo">'+esc(k)+'</span>':icon('pokal',cls);
+  return '<svg class="ico'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'}
+function sIcon(s){return icon(s&&s.icon)}
+
 /* ---------- Shared components ---------- */
 function matchRow(m,opt){
   opt=opt||{};var s=sport(m.sportId)||{};var done=isDone(m),live=isLive(m);
@@ -2595,7 +2684,7 @@ function matchRow(m,opt){
   var sc=(done||live)&&hasScore?(m.hs+' : '+m.as):(live?'Live':'– : –');
   var meta=[];
   if(live)meta.push('<span class="badge-live">Live</span>');
-  if(opt.sport)meta.push(esc((s.icon||'')+' '+(s.name||'')));
+  if(opt.sport)meta.push(sIcon(s)+' '+esc(s.name||''));
   meta.push(esc(roundLabel(m)));
   if(opt.day)meta.push(esc(fmtDay(m.date)));
   return '<div class="mr'+(live?' live':'')+'" style="--c:'+esc(s.color||'#22324A')+'">'+
@@ -2624,7 +2713,7 @@ function initialView(){
   if(SERVER){if(/\/admin$/.test(path)||qs.has('admin'))return 'admin';if(/\/stele$/.test(path)||qs.has('stele'))return 'stele';return 'mobile'}
   return qs.has('stele')?'stele':'admin';
 }
-var ui={view:initialView(),tab:'matches',mtab:'heute',chip:'',fSport:'',fDay:'',teamSport:'',slide:0,pausedUntil:0,fromAdmin:false};
+var ui={pday:'',hideInfo:false,view:initialView(),tab:'matches',mtab:'heute',chip:'',fSport:'',fDay:'',teamSport:'',slide:0,pausedUntil:0,fromAdmin:false};
 var IS_ADMIN_URL=ui.view==='admin';
 
 function render(){
@@ -2640,53 +2729,91 @@ function render(){
 }
 
 /* ---------- Mobile / Web ---------- */
+/* ---------- Handy / Web ---------- */
+var FAV=[];try{FAV=JSON.parse(localStorage.getItem('turnier-fav')||'[]')||[]}catch(e){}
+function isFav(id){return !!id&&FAV.indexOf(id)>=0}
+function favMatch(m){return isFav(m.home)||isFav(m.away)}
+function toggleFav(id){var i=FAV.indexOf(id);if(i>=0)FAV.splice(i,1);else FAV.push(id);try{localStorage.setItem('turnier-fav',JSON.stringify(FAV))}catch(e){}}
+function mobRow(m,opt){
+  opt=opt||{};var s=sport(m.sportId)||{},done=isDone(m),live=isLive(m),sc=num(m.hs)&&num(m.as)&&(done||live);
+  var h=label(m,'home'),a=label(m,'away'),hw=done&&+m.hs>+m.as,aw=done&&+m.as>+m.hs;
+  function r(l,id,v,w,lose){return '<div class="mm-r'+(w?' win':'')+(lose?' lose':'')+(l.ph?' ph':'')+(isFav(id)?' fav':'')+'"><span class="n">'+(isFav(id)?icon('stern','fs'):'')+esc(l.n)+'</span><b class="sc">'+(sc?esc(v):'')+'</b></div>'}
+  var meta=[];if(opt.sport)meta.push(sIcon(s)+' '+esc(s.name||''));meta.push(esc(roundLabel(m)));if(m.field)meta.push(esc(m.field));if(opt.day)meta.push(esc(fmtDay(m.date)));
+  return '<div class="mm'+(live?' live':'')+(done?' done':'')+(favMatch(m)?' isfav':'')+'" style="--c:'+esc(s.color||'#22324A')+'">'+
+    '<div class="mm-t">'+(live?'<span class="badge-live">Live</span>':'<b>'+esc(m.time||'–')+'</b>')+(done?'<small>Ende</small>':live?'<small>'+esc(m.time||'')+'</small>':'')+'</div>'+
+    '<div class="mm-teams">'+r(h,m.home,m.hs,hw,aw)+r(a,m.away,m.as,aw,hw)+'</div>'+
+    '<div class="mm-x">'+meta.join(' · ')+'</div></div>';
+}
 function mobileHTML(){
-  var m=DB.meta,tabs=[['heute','Heute'],['plan','Spielplan'],['tab','Tabellen'],['sport','Sportarten']];
+  var m=DB.meta,tabs=[['heute','Heute','kalender'],['plan','Spielplan','liste'],['tab','Tabellen','tabelle'],['sport','Sportarten','uebersicht']];
   var body={heute:mobHeute,plan:mobPlan,tab:mobTab,sport:mobSport}[ui.mtab]();
-  var chips=(ui.mtab==='plan'||ui.mtab==='tab')?'<div class="chips"><button class="'+(ui.chip===''?'on':'')+'" data-act="chip" data-v="">Alle</button>'+
-    DB.sports.map(function(s){return '<button style="--c:'+esc(s.color)+'" class="'+(ui.chip===s.id?'on':'')+'" data-act="chip" data-v="'+esc(s.id)+'">'+esc(s.icon+' '+s.name)+'</button>'}).join('')+'</div>':'';
-  return '<div class="mob"><header class="mob-head">'+logo('sport')+'<div>'+
-    '<h1>'+esc(m.title||'Turnier')+' 🎄</h1><p>'+esc(fmtRange(m.from,m.to))+(m.subtitle?' · '+esc(m.subtitle):'')+'</p></div></header>'+
-    '<nav class="mob-tabs">'+tabs.map(function(t){return '<button class="'+(ui.mtab===t[0]?'on':'')+'" data-act="mtab" data-v="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</nav>'+
-    (m.info?'<div class="note">'+esc(m.info)+(safeUrl(m.infoUrl)?' '+moreLink(m.infoUrl,'Tickets'):'')+'</div>':'')+chips+
-    '<main class="mob-main">'+body+'</main><footer class="mob-foot">'+'<span>'+(SERVER?'<span class="dotlive" style="width:.5em;height:.5em"></span>Live · ':'')+'Stand: '+esc(fmtStamp(DB.updated))+'</span><span>UNI:Sport · Hochschulsport der Universität Kassel</span></footer></div>';
+  var chips='';
+  if(ui.mtab==='plan'||ui.mtab==='tab'){
+    chips='<div class="chips">'+(DB.sports.length>1?'<button class="'+(ui.chip===''?'on':'')+'" data-act="chip" data-v="">Alle</button>':'')+
+      DB.sports.map(function(s){return '<button style="--c:'+esc(s.color)+'" class="'+(ui.chip===s.id?'on':'')+'" data-act="chip" data-v="'+esc(s.id)+'">'+sIcon(s)+' '+esc(s.name)+'</button>'}).join('')+'</div>';
+    if(ui.mtab==='plan'){var days=allDays();if(days.length>1)chips+='<div class="chips days">'+['all'].concat(days).map(function(d){return '<button class="'+((ui.pday||'all')===d?'on':'')+'" data-act="pday" data-v="'+d+'">'+(d==='all'?'Alle Tage':esc(fmtDay(d)))+'</button>'}).join('')+'</div>'}
+  }
+  var info=m.info&&!ui.hideInfo?'<div class="note">'+esc(m.info)+(safeUrl(m.infoUrl)?' '+moreLink(m.infoUrl,'Tickets'):'')+'<button class="x" data-act="hideInfo" aria-label="Hinweis ausblenden">×</button></div>':'';
+  return '<div class="mob"><header class="mob-head">'+logo('sport')+'<div class="tt"><h1>'+esc(m.title||'Turnier')+'</h1><p>'+esc(fmtRange(m.from,m.to))+'</p></div>'+
+    (SERVER?'<span class="live-pill"><span class="dotlive"></span>Live</span>':'')+'</header>'+
+    (chips?'<div class="chipbar">'+chips+'</div>':'')+
+    '<main class="mob-main">'+(ui.mtab==='heute'?info:'')+body+'</main>'+
+    '<footer class="mob-foot"><span>Stand: '+esc(fmtStamp(DB.updated))+'</span><span>UNI:Sport · Hochschulsport der Universität Kassel</span></footer>'+
+    '<nav class="mob-tabs">'+tabs.map(function(t){return '<button class="'+(ui.mtab===t[0]?'on':'')+'" data-act="mtab" data-v="'+t[0]+'">'+icon(t[2])+'<span>'+t[1]+'</span></button>'}).join('')+'</nav></div>';
 }
 function mobHeute(){
   var day=focusDay(),t=todayISO(),h='';
-  var champs=DB.sports.map(function(s){return [s,champion(s.id)]}).filter(function(x){return x[1]});
-  if(champs.length)h+=sec('🏆 Turniersieger',champs.map(function(x){return '<div class="champ"><span>'+esc(x[0].icon+' '+x[0].name)+'</span><b>'+esc(x[1])+'</b></div>'}).join(''));
   var live=DB.matches.filter(isLive).sort(sortM);
-  if(live.length)h+=sec('<span class="dotlive"></span>Läuft gerade',live.map(function(m){return matchRow(m,{sport:true})}).join(''));
-  h+='<h2 class="dayhead">'+(day===t?'Heute':(day>t?'Nächster Turniertag':'Letzter Turniertag'))+' · '+esc(fmtDay(day,true))+'</h2>';
+  if(live.length)h+=sec('<span class="dotlive"></span>Läuft gerade',live.map(function(m){return mobRow(m,{sport:true})}).join(''));
+  if(FAV.length){
+    var fm=DB.matches.filter(function(m){return favMatch(m)&&!isLive(m)}).sort(sortM);
+    var nx=fm.filter(function(m){return !isDone(m)}).slice(0,3),ls=fm.filter(isDone).slice(-2).reverse();
+    var names=FAV.map(team).filter(Boolean).map(function(x){return x.name});
+    if(names.length)h+='<div class="sec"><h3>'+icon('stern')+' Mein Team · '+esc(names.join(', '))+'</h3>'+((nx.length||ls.length)?nx.concat(ls).map(function(m){return mobRow(m,{sport:true,day:m.date!==t})}).join(''):'<div class="empty">Noch keine Spiele angesetzt.</div>')+'</div>';
+  }
+  var champs=DB.sports.map(function(s){return [s,champion(s.id)]}).filter(function(x){return x[1]});
+  if(champs.length)h+=sec(icon('pokal')+' Turniersieger',champs.map(function(x){return '<div class="champ"><span>'+sIcon(x[0])+' '+esc(x[0].name)+'</span><b>'+esc(x[1])+'</b></div>'}).join(''));
+  h+='<div class="dayhead"><span class="dlabel">'+(day===t?'Heute':(day>t?'Nächster Turniertag':'Letzter Turniertag'))+'</span><h2>'+esc(fmtDay(day,true))+'</h2></div>';
   var sp=DB.sports.filter(function(s){return s.date===day});
-  if(sp.length)h+='<div class="spcards">'+sp.map(function(s){return '<div class="spc" style="--c:'+esc(s.color)+'"><div class="ic">'+esc(s.icon)+'</div><b>'+esc(s.name)+'</b><span>'+esc(s.time)+'</span><span>'+esc(s.loc)+'</span></div>'}).join('')+'</div>';
-  var dm=DB.matches.filter(function(m){return m.date===day}).sort(sortM);
-  var up=dm.filter(function(m){return !isDone(m)&&!isLive(m)}),dn=dm.filter(isDone).reverse();
-  h+=sec('Als Nächstes',up.length?up.map(function(m){return matchRow(m,{sport:true})}).join(''):'<div class="empty">'+(dm.length?'Keine offenen Spiele an diesem Tag.':'Der Spielplan wird veröffentlicht, sobald die Teams feststehen.')+'</div>');
-  if(dn.length)h+=sec('Ergebnisse',dn.map(function(m){return matchRow(m,{sport:true})}).join(''));
+  if(sp.length)h+='<div class="spcards">'+sp.map(function(s){return '<button class="spc" style="--c:'+esc(s.color)+'" data-act="openSport" data-v="'+esc(s.id)+'"><span class="ic">'+sIcon(s)+'</span><span class="t"><b>'+esc(s.name)+'</b><span>'+esc(s.time)+' · '+esc(s.loc)+'</span></span></button>'}).join('')+'</div>';
+  var dm=DB.matches.filter(function(m){return m.date===day&&!isLive(m)}).sort(sortM);
+  var up=dm.filter(function(m){return !isDone(m)}),dn=dm.filter(isDone).reverse();
+  h+=sec('Als Nächstes',up.length?up.slice(0,8).map(function(m){return mobRow(m,{sport:sp.length>1})}).join('')+(up.length>8?'<button class="morebtn" data-act="mtab" data-v="plan">Alle '+up.length+' Spiele im Spielplan</button>':''):'<div class="empty">'+(dm.length?'Keine offenen Spiele mehr an diesem Tag.':'Der Spielplan erscheint hier, sobald die Teams feststehen.')+'</div>');
+  if(dn.length)h+=sec('Ergebnisse',dn.map(function(m){return mobRow(m,{sport:sp.length>1})}).join(''));
+  if(!FAV.length&&DB.teams.length)h+='<div class="tip">'+icon('stern')+' Tipp: Unter „Tabellen“ auf dein Team tippen, dann siehst du seine Spiele hier ganz oben.</div>';
   return h;
 }
 function mobPlan(){
-  var ms=DB.matches.filter(function(m){return !ui.chip||m.sportId===ui.chip}).sort(sortM);
+  var pd=ui.pday||'all';
+  var ms=DB.matches.filter(function(m){return (!ui.chip||m.sportId===ui.chip)&&(pd==='all'||m.date===pd)}).sort(sortM);
   if(!ms.length)return '<div class="empty">Noch keine Spiele eingetragen.</div>';
   var h='',cur=null;
-  ms.forEach(function(m){if(m.date!==cur){cur=m.date;h+='<h2 class="dayhead">'+esc(fmtDay(m.date,true)||'Ohne Datum')+'</h2>'}h+=matchRow(m,{sport:!ui.chip})});
+  ms.forEach(function(m){if(m.date!==cur){cur=m.date;h+='<h2 class="daysub">'+esc(fmtDay(m.date,true)||'Ohne Datum')+'</h2>'}h+=mobRow(m,{sport:!ui.chip})});
   return h;
 }
-function sportHead(s){return '<div class="sport-title" style="--c:'+esc(s.color)+'"><span class="ic">'+esc(s.icon)+'</span><div><h2>'+esc(s.name)+'</h2><p>'+esc([fmtDay(s.date),s.time,s.loc].filter(Boolean).join(' · '))+'</p></div></div>'}
+function sportHead(s){return '<div class="sport-title" style="--c:'+esc(s.color)+'"><span class="ic">'+sIcon(s)+'</span><div><h2>'+esc(s.name)+'</h2><p>'+esc([fmtDay(s.date),s.time,s.loc].filter(Boolean).join(' · '))+'</p></div></div>'}
+function mobTable(sid,g){
+  var rows=standings(sid,g),s=sport(sid)||{};if(!rows.length)return '';
+  var multi=groupsOf(sid).length>1;
+  return '<div class="tbl mt" style="--c:'+esc(s.color)+'">'+(multi&&g?'<div class="tbl-h">Gruppe '+esc(g)+'</div>':'')+'<table><thead><tr><th>#</th><th class="l">Team</th><th>Sp</th><th>S-U-N</th><th>'+esc(s.label||'Tore')+'</th><th>Pkt</th></tr></thead><tbody>'+
+    rows.map(function(r,i){return '<tr class="'+(isFav(r.t.id)?'fav':'')+'" data-act="fav" data-v="'+esc(r.t.id)+'"><td>'+(i+1)+'</td><td class="l">'+(isFav(r.t.id)?icon('stern','fs'):'')+esc(r.t.name)+'</td><td>'+r.sp+'</td><td class="sun">'+r.s+'-'+r.u+'-'+r.n+'</td><td>'+r.f+':'+r.a+'</td><td><b>'+r.p+'</b></td></tr>'}).join('')+
+    '</tbody></table></div>';
+}
 function mobTab(){
   var list=DB.sports.filter(function(s){return !ui.chip||s.id===ui.chip});
-  return list.map(function(s){
+  var h=DB.teams.length?'<div class="tip small">'+icon('stern')+' Auf ein Team tippen, um es als „Mein Team“ zu markieren.</div>':'';
+  return h+(list.map(function(s){
     var c=champion(s.id),ko=DB.matches.filter(function(m){return m.sportId===s.id&&m.ko}).sort(sortM);
-    var t=groupsOf(s.id).map(function(g){return tableHTML(s.id,g)}).join('');
-    return '<div class="sport-block">'+sportHead(s)+(c?'<div class="champ"><span>🏆 Turniersieger</span><b>'+esc(c)+'</b></div>':'')+
-      (t||'<div class="empty">Noch keine Teams.</div>')+(ko.length?sec('Finalrunde',ko.map(function(m){return matchRow(m)}).join('')):'')+'</div>';
-  }).join('')||'<div class="empty">Noch keine Sportarten.</div>';
+    var t=groupsOf(s.id).map(function(g){return mobTable(s.id,g)}).join('');
+    return '<div class="sport-block">'+sportHead(s)+(c?'<div class="champ"><span>'+icon('pokal')+' Turniersieger</span><b>'+esc(c)+'</b></div>':'')+
+      (t||'<div class="empty">Noch keine Teams.</div>')+(ko.length?sec('Finalrunde',ko.map(function(m){return mobRow(m)}).join('')):'')+'</div>';
+  }).join('')||'<div class="empty">Noch keine Sportarten.</div>');
 }
 function mobSport(){
   return DB.sports.map(function(s){
     var ts=DB.teams.filter(function(t){return t.sportId===s.id});
-    return '<div class="sportcard" style="--c:'+esc(s.color)+'">'+sportHead(s)+(s.desc?'<p>'+esc(s.desc)+'</p>':'')+(safeUrl(s.url)?'<p>'+moreLink(s.url)+'</p>':'')+
+    return '<div class="sportcard" style="--c:'+esc(s.color)+'">'+sportHead(s)+(s.desc?'<p>'+esc(s.desc)+'</p>':'')+
+      '<div class="sc-act">'+(ts.length?'<button class="mini" data-act="openSport" data-v="'+esc(s.id)+'">Tabelle & Spiele</button>':'')+(safeUrl(s.url)?moreLink(s.url):'')+'</div>'+
       (ts.length?'<details><summary>'+ts.length+' Teams</summary><ul>'+ts.map(function(t){return '<li>'+esc(t.name)+(t.group?' <span class="muted">· Gr. '+esc(t.group)+'</span>':'')+'</li>'}).join('')+'</ul></details>':'')+'</div>';
   }).join('')||'<div class="empty">Noch keine Sportarten.</div>';
 }
@@ -2698,7 +2825,7 @@ function steleShell(){
   for(var i=0;i<22;i++)fl+='<i style="left:'+((i*41)%100)+'%;animation-delay:-'+((i*1.7)%12).toFixed(1)+'s;animation-duration:'+(11+(i*7)%9)+'s;font-size:'+(.7+(i%4)*.3)+'rem">❄</i>';
   var tk=m.ticker?'<div class="ticker"><div class="tk"><span>'+esc(m.ticker)+'</span><span>'+esc(m.ticker)+'</span></div></div>':'';
   return '<div class="stele"><div class="snow">'+fl+'</div>'+
-    '<header class="st-head">'+logo('sport')+'<div class="tt"><h1 id="stTitle">'+esc(m.title||'Turnier')+'</h1><p>🎄 '+esc(fmtRange(m.from,m.to))+(m.subtitle?' · '+esc(m.subtitle):'')+'</p></div></header>'+
+    '<header class="st-head">'+logo('sport')+'<div class="tt"><h1 id="stTitle">'+esc(m.title||'Turnier')+'</h1><p>'+esc(fmtRange(m.from,m.to))+(m.subtitle?' · '+esc(m.subtitle):'')+'</p></div></header>'+
     '<main class="st-main" id="stMain"><div class="st-slide" id="stSlide"></div>'+
       '<button class="st-arr l" data-act="slide" data-v="-1" aria-label="Zurück">‹</button><button class="st-arr r" data-act="slide" data-v="1" aria-label="Weiter">›</button>'+
       '<div class="st-pause" id="stPause" data-act="resume">⏸ Pausiert · tippen zum Fortsetzen</div></main>'+
@@ -2727,7 +2854,7 @@ function slideContent(){
   el.innerHTML=sl.type==='overview'?slOverview():slSport(sport(sl.id)||{});
   fit();setTimeout(fit,400);
   var n=$('#stNav');if(n)n.innerHTML=SLIDES.map(function(x,i){var s=x.type==='sport'?sport(x.id):null;
-    return '<button class="'+(i===ui.slide?'on':'')+'" style="--c:'+esc(s?s.color:'#C80A85')+'" data-act="goslide" data-v="'+i+'"><span>'+esc(s?s.icon:'🏠')+'</span><small>'+esc(s?s.name:'Übersicht')+'</small></button>'}).join('');
+    return '<button class="'+(i===ui.slide?'on':'')+'" style="--c:'+esc(s?s.color:'#C80A85')+'" data-act="goslide" data-v="'+i+'"><span>'+(s?sIcon(s):icon('uebersicht'))+'</span><small>'+esc(s?s.name:'Übersicht')+'</small></button>'}).join('');
 }
 function showSlide(){
   var el=$('#stSlide');if(!el)return;
@@ -2771,7 +2898,7 @@ function slOverview(){
   var t=todayISO();
   var card=function(s){
     var c=champion(s.id),today=s.date===t,lv=DB.matches.some(function(m){return m.sportId===s.id&&isLive(m)});
-    return '<button class="st-card'+(today?' today':'')+'" style="--c:'+esc(s.color)+'" data-act="goslide" data-v="'+slideIndexOf(s.id)+'"><div class="ic">'+esc(s.icon)+'</div><div><b>'+esc(s.name)+'</b><span>'+esc(s.time)+'</span><span>'+esc(s.loc)+'</span>'+(c?'<em>🏆 '+esc(c)+'</em>':'')+'</div>'+(lv?'<u class="live">Live</u>':today?'<u>Heute</u>':'')+'</button>';
+    return '<button class="st-card'+(today?' today':'')+'" style="--c:'+esc(s.color)+'" data-act="goslide" data-v="'+slideIndexOf(s.id)+'"><div class="ic">'+sIcon(s)+'</div><div><b>'+esc(s.name)+'</b><span>'+esc(s.time)+'</span><span>'+esc(s.loc)+'</span>'+(c?'<em>'+icon('pokal')+' '+esc(c)+'</em>':'')+'</div>'+(lv?'<u class="live">Live</u>':today?'<u>Heute</u>':'')+'</button>';
   };
   var days={};DB.sports.forEach(function(s){(days[s.date||'']=days[s.date||'']||[]).push(s)});
   var any=DB.matches.length>0;
@@ -2792,8 +2919,8 @@ function slSport(s){
   var next=grp.filter(function(m){return !isDone(m)&&!isLive(m)}).slice(0,4);
   var res=grp.filter(isDone).slice(-4).reverse();
   var c=champion(s.id),tables=groupsOf(s.id).map(function(g){return tableHTML(s.id,g)}).join('');
-  var h='<div style="--c:'+esc(s.color)+'"><div class="st-sh"><span class="ic">'+esc(s.icon)+'</span><div><h2>'+esc(s.name)+'</h2><p>'+esc([fmtDay(s.date,true),s.time,s.loc].filter(Boolean).join(' · '))+'</p></div></div>';
-  if(c)h+='<div class="st-champ">🏆 Turniersieger<b>'+esc(c)+'</b></div>';
+  var h='<div style="--c:'+esc(s.color)+'"><div class="st-sh"><span class="ic">'+sIcon(s)+'</span><div><h2>'+esc(s.name)+'</h2><p>'+esc([fmtDay(s.date,true),s.time,s.loc].filter(Boolean).join(' · '))+'</p></div></div>';
+  if(c)h+='<div class="st-champ">'+icon('pokal')+' Turniersieger<b>'+esc(c)+'</b></div>';
   if(live.length)h+='<div class="st-h2"><span class="dotlive"></span>Läuft gerade</div>'+live.map(function(m){return matchRow(m)}).join('');
   if(tables)h+=(groupsOf(s.id).length>1?'<div class="st-h2">Tabellen</div>':'<div style="height:1rem"></div>')+'<div class="st-tables">'+tables+'</div>';
   if(ko.length)h+='<div class="st-h2">Finalrunde</div>'+ko.map(function(m){return matchRow(m)}).join('');
@@ -2812,7 +2939,7 @@ function loginHTML(){
     '<button class="btn pri" data-act="login">Anmelden</button><p class="err" id="pinErr"></p></div></div>';
 }
 function syncBadge(){
-  if(!SERVER)return '<span class="sync s-local">💾 Lokal gespeichert</span>';
+  if(!SERVER)return '<span class="sync s-local">Lokal gespeichert</span>';
   var t={ok:'● Live synchronisiert',saving:'● Speichert …',error:'● Offline – wird nachgesendet',auth:'● PIN ungültig'}[SYNC]||'● Verbinde …';
   return '<span class="sync s-'+SYNC+'" id="syncBadge">'+t+'</span>';
 }
@@ -2820,7 +2947,7 @@ function adminHTML(){
   var tabs=[['meta','Turnier'],['sports','Sportarten'],['teams','Teams'],['matches','Spielplan & Ergebnisse'],['export','Export & Backup']];
   var body={meta:admMeta,sports:admSports,teams:admTeams,matches:admMatches,export:admExport}[ui.tab]();
   return '<div class="adm"><header class="adm-top"><div class="adm-brand">'+logo('sport')+'<span>Turnier-Tool · Verwaltung</span> '+syncBadge()+'</div>'+
-    '<div class="adm-views"><button class="btn" data-act="view" data-v="mobile">📱 Handy-Ansicht</button><button class="btn" data-act="view" data-v="stele">🖥️ Stelen-Ansicht</button>'+(SERVER?'<button class="btn sm" data-act="logout">Abmelden</button>':'')+'</div></header>'+
+    '<div class="adm-views"><button class="btn" data-act="view" data-v="mobile">'+icon('handy')+' Handy-Ansicht</button><button class="btn" data-act="view" data-v="stele">'+icon('stele')+' Stelen-Ansicht</button>'+(SERVER?'<button class="btn sm" data-act="logout">Abmelden</button>':'')+'</div></header>'+
     '<nav class="adm-tabs">'+tabs.map(function(t){return '<button class="'+(ui.tab===t[0]?'on':'')+'" data-act="tab" data-v="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</nav>'+
     '<main class="adm-main">'+body+'</main><div class="adm-foot">'+(SERVER?'Änderungen werden sofort für alle gespeichert':'Daten werden automatisch in diesem Browser gespeichert')+' · zuletzt geändert: '+esc(fmtStamp(DB.updated))+'</div></div>';
 }
@@ -2839,11 +2966,11 @@ function admMeta(){
 function admSports(){
   return DB.sports.map(function(s,i){
     var n=DB.teams.filter(function(t){return t.sportId===s.id}).length,mc=DB.matches.filter(function(m){return m.sportId===s.id}).length;
-    return '<div class="box" style="border-left:.35em solid '+esc(s.color)+'"><div class="sp-head"><b>'+esc(s.icon+' '+s.name)+'</b><span class="row">'+
+    return '<div class="box" style="border-left:.35em solid '+esc(s.color)+'"><div class="sp-head"><b>'+sIcon(s)+' '+esc(s.name)+'</b><span class="row">'+
       '<span style="color:#7A82A6;font-size:.85em">'+n+' Teams · '+mc+' Spiele</span>'+
       '<button class="btn sm" data-act="moveSport" data-id="'+s.id+'" data-v="-1"'+(i===0?' disabled':'')+'>↑</button><button class="btn sm" data-act="moveSport" data-id="'+s.id+'" data-v="1"'+(i===DB.sports.length-1?' disabled':'')+'>↓</button>'+
       '<button class="btn sm del" data-act="delSport" data-id="'+s.id+'" data-confirm="Inkl. Teams & Spiele löschen?">Löschen</button></span></div><div class="grid">'+
-      fld('Icon (Emoji)',inp('sports',s.id,'icon',s.icon,'data-rr maxlength="4"'))+fld('Name',inp('sports',s.id,'name',s.name,'data-rr'))+
+      fld('Icon',(function(){var cur=EMOJI_ICON[s.icon]||s.icon;return '<select data-col="sports" data-id="'+s.id+'" data-f="icon" data-rr>'+Object.keys(ICON_LABEL).map(function(k){return '<option value="'+k+'"'+(cur===k?' selected':'')+'>'+ICON_LABEL[k]+'</option>'}).join('')+'</select>'})())+fld('Name',inp('sports',s.id,'name',s.name,'data-rr'))+
       fld('Datum',inp('sports',s.id,'date',s.date,'type="date"'))+fld('Uhrzeit',inp('sports',s.id,'time',s.time,'placeholder="ab 17:00"'))+
       fld('Ort / Halle',inp('sports',s.id,'loc',s.loc))+fld('Link „Mehr Infos“',inp('sports',s.id,'url',s.url,'type="url" placeholder="https://…"'))+
       fld('Farbe',inp('sports',s.id,'color',s.color,'type="color" data-rr style="height:2.4em;padding:.2em"'))+
@@ -2857,7 +2984,7 @@ function admTeams(){
   if(!DB.sports.length)return '<div class="box">Lege zuerst eine Sportart an.</div>';
   if(!sport(ui.teamSport))ui.teamSport=DB.sports[0].id;
   var sid=ui.teamSport;
-  var chips='<div class="achips">'+DB.sports.map(function(s){return '<button class="'+(s.id===sid?'on':'')+'" data-act="teamSport" data-v="'+s.id+'">'+esc(s.icon+' '+s.name)+' ('+DB.teams.filter(function(t){return t.sportId===s.id}).length+')</button>'}).join('')+'</div>';
+  var chips='<div class="achips">'+DB.sports.map(function(s){return '<button class="'+(s.id===sid?'on':'')+'" data-act="teamSport" data-v="'+s.id+'">'+sIcon(s)+' '+esc(s.name)+' ('+DB.teams.filter(function(t){return t.sportId===s.id}).length+')</button>'}).join('')+'</div>';
   var ts=DB.teams.filter(function(t){return t.sportId===sid}).sort(function(a,b){return (a.group||'').localeCompare(b.group||'')});
   var rows=ts.map(function(t){return '<div class="trow">'+inp('teams',t.id,'name',t.name,'placeholder="Teamname"')+inp('teams',t.id,'group',t.group,'placeholder="Gruppe"')+'<button class="btn sm del" data-act="delTeam" data-id="'+t.id+'" data-confirm="Sicher?">✕</button></div>'}).join('');
   return chips+'<div class="box"><h3>Teams</h3><div class="hint">Gruppe leer lassen, wenn alle in einer Tabelle spielen. Für Gruppenphase z. B. <code>A</code> und <code>B</code> eintragen.</div>'+
@@ -2879,11 +3006,11 @@ function admMatches(){
   if(!DB.sports.length)return '<div class="box">Lege zuerst eine Sportart an.</div>';
   var days=allDays();
   var ms=DB.matches.filter(function(m){return (!ui.fSport||m.sportId===ui.fSport)&&(!ui.fDay||m.date===ui.fDay)}).sort(sortM);
-  var filt='<div class="box"><div class="row"><select data-ui="fSport"><option value="">Alle Sportarten</option>'+DB.sports.map(function(s){return '<option value="'+s.id+'"'+(ui.fSport===s.id?' selected':'')+'>'+esc(s.icon+' '+s.name)+'</option>'}).join('')+'</select>'+
+  var filt='<div class="box"><div class="row"><select data-ui="fSport"><option value="">Alle Sportarten</option>'+DB.sports.map(function(s){return '<option value="'+s.id+'"'+(ui.fSport===s.id?' selected':'')+'>'+esc(s.name)+'</option>'}).join('')+'</select>'+
     '<select data-ui="fDay"><option value="">Alle Tage</option>'+days.map(function(d){return '<option value="'+d+'"'+(ui.fDay===d?' selected':'')+'>'+esc(fmtDay(d))+'</option>'}).join('')+'</select>'+
     '<span style="flex:1"></span><button class="btn" data-act="addMatch">+ Gruppenspiel</button><button class="btn" data-act="addMatch" data-v="ko">+ KO-Spiel</button></div></div>';
   var gs=sport(ui.fSport)||DB.sports[0];var ggs=groupsOf(gs.id);
-  var gen='<details class="box"'+(DB.matches.length?'':' open')+'><summary style="cursor:pointer;font-weight:700">⚙️ Gruppenspiele automatisch erzeugen (jeder gegen jeden)</summary><div class="hint" style="margin-top:.6em">Erzeugt alle fehlenden Paarungen. Bestehende Spiele bleiben erhalten. Bei mehreren Gruppen laufen die Gruppen abwechselnd auf den Feldern.</div><div class="grid">'+
+  var gen='<details class="box"'+(DB.matches.length?'':' open')+'><summary style="cursor:pointer;font-weight:700">'+icon('zauber')+' Gruppenspiele automatisch erzeugen (jeder gegen jeden)</summary><div class="hint" style="margin-top:.6em">Erzeugt alle fehlenden Paarungen. Bestehende Spiele bleiben erhalten. Bei mehreren Gruppen laufen die Gruppen abwechselnd auf den Feldern.</div><div class="grid">'+
     fld('Sportart','<select id="gSport" data-ui="fSport">'+DB.sports.map(function(s){return '<option value="'+s.id+'"'+(gs.id===s.id?' selected':'')+'>'+esc(s.name)+'</option>'}).join('')+'</select>')+
     fld('Gruppe','<select id="gGroup"><option value="*">Alle Gruppen</option>'+(ggs.length>1?ggs.map(function(g){return '<option value="'+esc(g)+'">Gruppe '+esc(g)+'</option>'}).join(''):'')+'</select>')+
     fld('Datum','<input id="gDate" type="date" value="'+esc(gs.date||'')+'">')+fld('Erstes Spiel','<input id="gStart" value="'+esc(fromMin(toMin(gs.time)==null?17*60:toMin(gs.time)))+'">')+
@@ -2891,11 +3018,11 @@ function admMatches(){
     '</div><div style="margin-top:.7em"><button class="btn pri" data-act="gen">Spiele erzeugen</button></div></details>';
   var list=ms.map(function(m){
     return '<div class="mc s-'+esc(m.status)+'" data-mid="'+m.id+'"><div class="mc-top">'+
-      (!ui.fSport?'<select data-col="matches" data-id="'+m.id+'" data-f="sportId" data-rr>'+DB.sports.map(function(x){return '<option value="'+x.id+'"'+(x.id===m.sportId?' selected':'')+'>'+esc(x.icon+' '+x.name)+'</option>'}).join('')+'</select>':'')+
+      (!ui.fSport?'<select data-col="matches" data-id="'+m.id+'" data-f="sportId" data-rr>'+DB.sports.map(function(x){return '<option value="'+x.id+'"'+(x.id===m.sportId?' selected':'')+'>'+esc(x.name)+'</option>'}).join('')+'</select>':'')+
       inp('matches',m.id,'date',m.date,'type="date" class="w-date"')+inp('matches',m.id,'time',m.time,'class="w-time" placeholder="17:00"')+inp('matches',m.id,'field',m.field,'class="w-field" placeholder="Feld"')+
       '<label class="chk"><input type="checkbox" data-col="matches" data-id="'+m.id+'" data-f="ko" data-rr'+(m.ko?' checked':'')+'>KO</label>'+
       (m.ko?inp('matches',m.id,'round',m.round,'class="w-round" placeholder="Halbfinale 1 / Finale"'):'<span class="tag">'+esc(roundLabel(m))+'</span>')+
-      '<select class="sp" data-col="matches" data-id="'+m.id+'" data-f="status">'+['geplant','live','beendet'].map(function(st){return '<option value="'+st+'"'+(m.status===st?' selected':'')+'>'+({geplant:'⏳ geplant',live:'🔴 läuft',beendet:'✅ beendet'})[st]+'</option>'}).join('')+'</select>'+
+      '<select class="sp" data-col="matches" data-id="'+m.id+'" data-f="status">'+['geplant','live','beendet'].map(function(st){return '<option value="'+st+'"'+(m.status===st?' selected':'')+'>'+({geplant:'geplant',live:'läuft (live)',beendet:'beendet'})[st]+'</option>'}).join('')+'</select>'+
       '<button class="btn sm del" data-act="delMatch" data-id="'+m.id+'" data-confirm="Löschen?">✕</button></div>'+
       '<div class="mc-game"><div class="side">'+teamSel(m,'home')+'</div>'+
       inp('matches',m.id,'hs',m.hs,'type="number" inputmode="numeric" min="0" class="score"')+'<span class="colon">:</span>'+inp('matches',m.id,'as',m.as,'type="number" inputmode="numeric" min="0" class="score"')+
@@ -2905,12 +3032,12 @@ function admMatches(){
     (list||'<div class="box">Keine Spiele für diesen Filter.</div>');
 }
 function admExport(){
-  var links=SERVER?'<div class="box"><h3>🔗 Links</h3><p>Zuschauer (Handy): <b>'+esc(location.origin)+'/</b><br>Werbestele (Fully Kiosk, mit WLAN): <b>'+esc(location.origin)+'/stele</b><br>Helfer (mit PIN): <b>'+esc(location.origin)+'/admin</b></p></div>':'';
+  var links=SERVER?'<div class="box"><h3>'+icon('link')+' Links</h3><p>Zuschauer (Handy): <b>'+esc(location.origin)+'/</b><br>Werbestele (Fully Kiosk, mit WLAN): <b>'+esc(location.origin)+'/stele</b><br>Helfer (mit PIN): <b>'+esc(location.origin)+'/admin</b></p></div>':'';
   return '<div class="exp">'+links+
-    '<div class="box"><h3>🖥️ Stele offline (USB-Stick)</h3><p>Nur nötig, wenn die Stele kein WLAN hat: lädt eine eigenständige HTML-Datei mit dem aktuellen Stand herunter. Auf den USB-Stick kopieren und in Fully Kiosk als Start-URL setzen.'+(SERVER?' Bekommt die Stele später Internet, holt sich die Datei die Live-Daten automatisch.':' Nach neuen Ergebnissen neu exportieren und die Datei ersetzen.')+'</p><button class="btn pri" data-act="dl" data-v="stele">Stelen-Datei herunterladen</button></div>'+
-    (SERVER?'':'<div class="box"><h3>📱 Für Handy & Web</h3><p>Lädt die Anzeige-Seite (ohne Verwaltung) herunter, z. B. als <b>index.html</b> für Netlify. Liegt zusätzlich eine <b>data.json</b> daneben, lädt die Seite die Daten jede Minute neu.</p><div class="row"><button class="btn blue" data-act="dl" data-v="web">Web-Seite herunterladen</button><button class="btn" data-act="dl" data-v="json">data.json herunterladen</button></div></div>')+
-    '<div class="box"><h3>💾 Backup</h3><p>'+(SERVER?'Sicherheitskopie aller Turnierdaten als Datei. „Backup laden“ überschreibt die Daten für alle.':'Die Daten liegen nur in diesem Browser. Sichere sie zwischendurch oder übertrage sie auf ein anderes Gerät.')+'</p><div class="row"><button class="btn" data-act="dl" data-v="backup">Backup speichern</button><label class="btn" style="display:inline-block">Backup laden<input type="file" id="importFile" accept=".json,application/json" style="display:none"></label></div></div>'+
-    '<div class="box"><h3>🧹 Neu starten</h3><p>Vorlage der Turnierwoche (6 Turniere, ohne Teams) neu laden oder alles leeren.'+(SERVER?' <b>Gilt für alle!</b>':'')+'</p><div class="row"><button class="btn del" data-act="reset" data-v="demo" data-confirm="Sicher? Überschreibt alles">Vorlage neu laden</button><button class="btn del" data-act="reset" data-v="empty" data-confirm="Wirklich alles leeren?">Alles leeren</button></div></div>'+
+    '<div class="box"><h3>'+icon('stele')+' Stele offline (USB-Stick)</h3><p>Nur nötig, wenn die Stele kein WLAN hat: lädt eine eigenständige HTML-Datei mit dem aktuellen Stand herunter. Auf den USB-Stick kopieren und in Fully Kiosk als Start-URL setzen.'+(SERVER?' Bekommt die Stele später Internet, holt sich die Datei die Live-Daten automatisch.':' Nach neuen Ergebnissen neu exportieren und die Datei ersetzen.')+'</p><button class="btn pri" data-act="dl" data-v="stele">Stelen-Datei herunterladen</button></div>'+
+    (SERVER?'':'<div class="box"><h3>'+icon('handy')+' Für Handy & Web</h3><p>Lädt die Anzeige-Seite (ohne Verwaltung) herunter, z. B. als <b>index.html</b> für Netlify. Liegt zusätzlich eine <b>data.json</b> daneben, lädt die Seite die Daten jede Minute neu.</p><div class="row"><button class="btn blue" data-act="dl" data-v="web">Web-Seite herunterladen</button><button class="btn" data-act="dl" data-v="json">data.json herunterladen</button></div></div>')+
+    '<div class="box"><h3>'+icon('speichern')+' Backup</h3><p>'+(SERVER?'Sicherheitskopie aller Turnierdaten als Datei. „Backup laden“ überschreibt die Daten für alle.':'Die Daten liegen nur in diesem Browser. Sichere sie zwischendurch oder übertrage sie auf ein anderes Gerät.')+'</p><div class="row"><button class="btn" data-act="dl" data-v="backup">Backup speichern</button><label class="btn" style="display:inline-block">Backup laden<input type="file" id="importFile" accept=".json,application/json" style="display:none"></label></div></div>'+
+    '<div class="box"><h3>'+icon('neu')+' Neu starten</h3><p>Vorlage der Turnierwoche (6 Turniere, ohne Teams) neu laden oder alles leeren.'+(SERVER?' <b>Gilt für alle!</b>':'')+'</p><div class="row"><button class="btn del" data-act="reset" data-v="demo" data-confirm="Sicher? Überschreibt alles">Vorlage neu laden</button><button class="btn del" data-act="reset" data-v="empty" data-confirm="Wirklich alles leeren?">Alles leeren</button></div></div>'+
     '</div>';
 }
 
@@ -3014,8 +3141,12 @@ document.addEventListener('click',function(e){
   switch(act){
     case 'view':if(ui.view==='admin')ui.fromAdmin=true;ui.view=v;if(v==='stele'){ui.slide=0;ui.pausedUntil=0}render();window.scrollTo(0,0);break;
     case 'tab':ui.tab=v;render();break;
-    case 'mtab':ui.mtab=v;render();break;
+    case 'mtab':ui.mtab=v;render();window.scrollTo(0,0);break;
     case 'chip':ui.chip=v;render();break;
+    case 'pday':ui.pday=v;render();break;
+    case 'openSport':ui.mtab='tab';ui.chip=v;render();window.scrollTo(0,0);break;
+    case 'hideInfo':ui.hideInfo=true;render();break;
+    case 'fav':toggleFav(v);var y=window.scrollY;render();window.scrollTo(0,y);toast(isFav(v)?'Als „Mein Team“ markiert':'Markierung entfernt');break;
     case 'teamSport':ui.teamSport=v;render();break;
     case 'slide':goSlide(ui.slide+(+v),true);break;
     case 'goslide':goSlide(+v,true);break;
@@ -3026,7 +3157,7 @@ document.addEventListener('click',function(e){
         .catch(function(err){PIN='';var el=$('#pinErr');if(el)el.textContent=err&&err.auth?'PIN falsch.':'Server nicht erreichbar.'});
       break;
     case 'logout':PIN='';try{localStorage.removeItem('turnier-pin')}catch(x){}render();break;
-    case 'addSport':commit([{t:'add',col:'sports',items:[{id:uid(),icon:'🏅',name:'Neue Sportart',date:DB.meta.from||'',time:'ab 17:00',loc:'',url:'',label:'Tore',pw:3,pd:1,pl:0,color:'#22324A',desc:''}]}],true);break;
+    case 'addSport':commit([{t:'add',col:'sports',items:[{id:uid(),icon:'pokal',name:'Neue Sportart',date:DB.meta.from||'',time:'ab 17:00',loc:'',url:'',label:'Tore',pw:3,pd:1,pl:0,color:'#22324A',desc:''}]}],true);break;
     case 'delSport':commit([{t:'delSport',id:id}],true);break;
     case 'moveSport':i=DB.sports.findIndex(function(x){return x.id===id});j=i+(+v);if(j>=0&&j<DB.sports.length){var ids=DB.sports.map(function(x){return x.id});ids[i]=ids[j];ids[j]=id;commit([{t:'order',ids:ids}],true)}break;
     case 'addTeam':commit([{t:'add',col:'teams',items:[{id:uid(),sportId:ui.teamSport,name:'',group:''}]}],true);break;

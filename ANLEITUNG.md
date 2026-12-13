@@ -29,6 +29,11 @@ Eine Seite für alles: Zuschauer sehen Spielplan, Tabellen und Ergebnisse live a
 - **Mehrere Helfer gleichzeitig:** Jede Änderung wird einzeln gespeichert. So überschreiben sich zwei Helfer in Aueparkhalle und Task-Halle nicht gegenseitig. Oben zeigt „● Live synchronisiert“, ob alles angekommen ist. Fällt das WLAN kurz aus, werden die Änderungen automatisch nachgesendet.
 - **Wie schnell es aktualisiert:** Zuschauer und Stele holen sich alle 15–20 Sekunden den neuen Stand.
 
+## Für Zuschauer (Handy)
+
+- **Bedienung:** Unten sind die Reiter Heute, Spielplan, Tabellen und Sportarten. Im Spielplan lassen sich Tag und Sportart filtern.
+- **„Mein Team“:** Unter „Tabellen“ ein Team antippen. Dessen Spiele erscheinen dann unter „Heute“ ganz oben und sind überall markiert. Die Markierung wird nur auf dem eigenen Handy gespeichert.
+
 ## Werbestele
 
 - **Mit WLAN (empfohlen):** In Fully Kiosk als Start-URL `https://DEINE-SEITE.netlify.app/stele` eintragen. Dann ist alles live.
