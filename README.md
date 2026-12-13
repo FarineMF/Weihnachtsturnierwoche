@@ -24,7 +24,12 @@ Eine Seite für alles: Zuschauer sehen Spielplan, Tabellen und Ergebnisse live a
 ## Während des Turniers
 
 - **Teams:** *Teams →* Sportart wählen und alle Namen auf einmal einfügen, ein Team pro Zeile.
-- **Spielplan:** *Spielplan & Ergebnisse → „Gruppenspiele automatisch erzeugen“*. Danach bei Bedarf KO-Spiele mit Platzhaltern wie `1. Gruppe A` oder `Sieger Halbfinale 1` anlegen.
+- **Spielplan (Turnier-Assistent):** Unter *Spielplan & Ergebnisse →* „Turnier-Assistent“ folgende Einstellungen wählen: Sportart, Anzahl Gruppen, Finalrunde (keine, Finale, Halbfinale + Finale oder zusätzlich Spiel um Platz 3), Datum, Startzeit, Takt und Felder.
+  - „Gruppen auslosen (Vorschau)“ verteilt die Teams zufällig auf gleich große Gruppen. Mit „Neu mischen“ wird neu gelost.
+  - „Übernehmen & Spielplan erzeugen“ speichert genau diese Auslosung und erstellt alle Spiele: jeder gegen jeden, in zufälliger Reihenfolge, auf die Felder verteilt, danach die Finalrunde.
+  - Wer die Gruppen selbst einteilen will, wählt bei „Gruppen“ die Option „Wie unter ‚Teams‘ eingeteilt“.
+  - Ein bestehender Spielplan lässt sich ersetzen, solange noch kein Ergebnis eingetragen ist.
+  - Bei 3 Gruppen steht im zweiten Halbfinale der Platzhalter „Bester Zweiter“. Dieses Team bitte von Hand auswählen.
 - **Ergebnisse:** Ergebnis eintragen, dann springt der Status auf „beendet“. Für laufende Spiele „läuft“ wählen, dann steht das Spiel als *Live* auf Handy und Stele.
 - **Mehrere Helfer gleichzeitig:** Jede Änderung wird einzeln gespeichert. So überschreiben sich zwei Helfer in Aueparkhalle und Task-Halle nicht gegenseitig. Oben zeigt „● Live synchronisiert“, ob alles angekommen ist. Fällt das WLAN kurz aus, werden die Änderungen automatisch nachgesendet.
 - **Wie schnell es aktualisiert:** Zuschauer und Stele holen sich alle 15–20 Sekunden den neuen Stand.

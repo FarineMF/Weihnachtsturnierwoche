@@ -286,6 +286,12 @@ body.v-admin{background:var(--band);color:var(--ink)}
 .adm-views .btn{display:inline-flex;align-items:center;gap:.35em}
 .emo{font-size:1em;line-height:1}
 body.v-mobile .toast{bottom:calc(5.2em + env(safe-area-inset-bottom))}
+.wz-prev{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.6em;margin:.8em 0 .5em}
+.wz-g{background:var(--band);border-radius:.7em;padding:.6em .8em}
+.wz-g b{display:block;margin-bottom:.2em}
+.wz-g ol{margin:0;padding-left:1.3em;line-height:1.6;font-size:.92em}
+.btn{display:inline-flex;align-items:center;gap:.35em}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -3002,6 +3008,103 @@ function teamSel(m,side){
   if(!m[side])h+=inp('matches',m.id,side+'Label',m[side+'Label'],'placeholder="z. B. 1. Gruppe A / Sieger Halbfinale 1"');
   return h;
 }
+/* ---------- Turnier-Assistent: Gruppen auslosen + Spielplan ---------- */
+var LETTERS='ABCDEFGH';
+function rnd(n){try{var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(Math.random()*n)}}
+function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+function wzVal(id,def){var el=$('#'+id);return el?(el.type==='checkbox'?el.checked:el.value):def}
+function drawGroups(sid,n){
+  var ts=shuffle(DB.teams.filter(function(t){return t.sportId===sid}));var map={};
+  ts.forEach(function(t,i){var r=Math.floor(i/n),k=i%n;map[t.id]=n<=1?'':LETTERS[(r%2?n-1-k:k)]}); /* Schlangenlinie: gleich große Gruppen */
+  return map;
+}
+function koPlan(sid,groups,mode){
+  /* liefert [[runde,heim,gast],…] mit Platzhaltern */
+  var g=groups.filter(function(x){return x!==''}),one=g.length===0;
+  function P(pl,gr){return one?pl+'. Platz':pl+'. Gruppe '+gr}
+  var hf=[];
+  if(mode==='finale'){
+    if(one||g.length===1)return [['Finale',P(1,g[0]),P(2,g[0])]];
+    return [['Finale',P(1,g[0]),P(1,g[1])]];
+  }
+  if(one||g.length===1)hf=[['Halbfinale 1',P(1,g[0]),P(4,g[0])],['Halbfinale 2',P(2,g[0]),P(3,g[0])]];
+  else if(g.length===2)hf=[['Halbfinale 1',P(1,g[0]),P(2,g[1])],['Halbfinale 2',P(1,g[1]),P(2,g[0])]];
+  else if(g.length===3)hf=[['Halbfinale 1',P(1,g[0]),P(1,g[1])],['Halbfinale 2',P(1,g[2]),'Bester Zweiter']];
+  else hf=[['Halbfinale 1',P(1,g[0]),P(1,g[1])],['Halbfinale 2',P(1,g[2]),P(1,g[3])]];
+  var out=hf.slice();
+  if(mode==='hf3')out.push(['Spiel um Platz 3','Verlierer Halbfinale 1','Verlierer Halbfinale 2']);
+  out.push(['Finale','Sieger Halbfinale 1','Sieger Halbfinale 2']);
+  return out;
+}
+function wizardHTML(gs){
+  var ts=DB.teams.filter(function(t){return t.sportId===gs.id}),w=ui.wz||{};
+  var played=DB.matches.some(function(m){return m.sportId===gs.id&&(isDone(m)||isLive(m))});
+  var existing=DB.matches.filter(function(m){return m.sportId===gs.id}).length;
+  var n=+(w.n||Math.max(1,Math.round(ts.length/5)));
+  var prev='';
+  if(w.sid===gs.id&&w.map){
+    var by={};ts.forEach(function(t){var g=w.map[t.id];if(g===undefined)return;(by[g]=by[g]||[]).push(t.name)});
+    prev='<div class="wz-prev">'+Object.keys(by).sort().map(function(g){return '<div class="wz-g"><b>'+(g?'Gruppe '+esc(g):'Alle Teams')+'</b><ol>'+by[g].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></div>'}).join('')+'</div>'+
+      '<div class="row"><button class="btn" data-act="wzDraw">'+icon('neu')+' Neu mischen</button><span class="hint" style="margin:0">Gefällt die Auslosung? Dann unten übernehmen.</span></div>';
+  }
+  return '<details class="box wz"'+(existing?'':' open')+(ui.wzOpen?' open':'')+'><summary style="cursor:pointer;font-weight:700">'+icon('zauber')+' Turnier-Assistent: Gruppen auslosen & Spielplan erzeugen</summary>'+
+    '<div class="hint" style="margin-top:.6em">Lost die Teams zufällig in gleich große Gruppen, erstellt alle Gruppenspiele (jeder gegen jeden, in zufälliger Reihenfolge) und auf Wunsch die Finalrunde mit Platzhaltern. Die Platzhalter füllen sich automatisch, sobald die Gruppen fertig gespielt sind.</div>'+
+    '<div class="grid">'+
+    fld('Sportart','<select id="gSport" data-act-change="wzSport">'+DB.sports.map(function(s){return '<option value="'+s.id+'"'+(gs.id===s.id?' selected':'')+'>'+esc(s.name)+' ('+DB.teams.filter(function(t){return t.sportId===s.id}).length+' Teams)</option>'}).join('')+'</select>')+
+    fld('Gruppen','<select id="gMode"><option value="draw"'+(w.mode!=='keep'?' selected':'')+'>Zufällig auslosen</option><option value="keep"'+(w.mode==='keep'?' selected':'')+'>Wie unter „Teams“ eingeteilt</option></select>')+
+    fld('Anzahl Gruppen','<input id="gN" type="number" min="1" max="8" value="'+n+'">')+
+    fld('Finalrunde','<select id="gKo"><option value="none">keine (nur Gruppenspiele)</option><option value="finale"'+(w.ko==='finale'?' selected':'')+'>Finale</option><option value="hf"'+(w.ko==='hf'?' selected':'')+'>Halbfinale + Finale</option><option value="hf3"'+(w.ko==='hf3'?' selected':'')+'>Halbfinale + Platz 3 + Finale</option></select>')+
+    fld('Datum','<input id="gDate" type="date" value="'+esc(w.date||gs.date||'')+'">')+fld('Erstes Spiel','<input id="gStart" value="'+esc(w.start||fromMin(toMin(gs.time)==null?17*60:toMin(gs.time)))+'">')+
+    fld('Takt (Minuten)','<input id="gInt" type="number" value="'+esc(w.int||15)+'" min="5">')+fld('Felder (kommagetrennt)','<input id="gFields" value="'+esc(w.fields||'Feld 1, Feld 2')+'">')+
+    '</div>'+
+    (existing?'<label class="chk" style="margin-top:.7em"><input type="checkbox" id="gReplace"'+(played?' disabled':' checked')+'> Bestehende '+existing+' Spiele dieser Sportart ersetzen'+(played?' – nicht möglich, es gibt schon Ergebnisse':'')+'</label>':'')+
+    (ts.length<2?'<div class="hint" style="margin-top:.7em;color:#B3261E">Für diese Sportart sind noch keine bzw. zu wenige Teams angelegt (Reiter „Teams“).</div>':'')+
+    '<div class="row" style="margin-top:.8em"><button class="btn" data-act="wzDraw"'+(ts.length<2?' disabled':'')+'>'+icon('neu')+' Gruppen auslosen (Vorschau)</button></div>'+prev+
+    '<div class="row" style="margin-top:.8em"><button class="btn pri" data-act="wzApply"'+(ts.length<2?' disabled':'')+'>Übernehmen & Spielplan erzeugen</button></div></details>';
+}
+function wzRead(){var w=ui.wz||{};w.sid=wzVal('gSport');w.mode=wzVal('gMode','draw');w.n=Math.max(1,Math.min(8,+wzVal('gN',1)||1));w.ko=wzVal('gKo','none');w.date=wzVal('gDate');w.start=wzVal('gStart');w.int=Math.max(1,+wzVal('gInt',15)||15);w.fields=wzVal('gFields','');ui.wz=w;return w}
+function wzApply(){
+  var w=wzRead(),sid=w.sid,ts=DB.teams.filter(function(t){return t.sportId===sid});
+  if(ts.length<2){toast('Erst Teams anlegen');return}
+  var replace=!!wzVal('gReplace',false);
+  var played=DB.matches.some(function(m){return m.sportId===sid&&(isDone(m)||isLive(m))});
+  var existing=DB.matches.filter(function(m){return m.sportId===sid});
+  if(existing.length&&!replace&&w.mode==='draw'){toast('Es gibt schon Spiele – „ersetzen“ anhaken oder Gruppen behalten');return}
+  if(replace&&played){toast('Es gibt schon Ergebnisse – Spielplan wird nicht ersetzt');return}
+  var ops=[];
+  if(w.mode==='draw'){
+    var map=(w.sid===sid&&w.map&&ts.every(function(t){return w.map[t.id]!==undefined})&&w.mapN===w.n)?w.map:drawGroups(sid,w.n);
+    ts.forEach(function(t){if((t.group||'')!==map[t.id])ops.push({t:'patch',col:'teams',id:t.id,data:{group:map[t.id]}})});
+  }
+  if(replace&&existing.length)ops.push({t:'del',col:'matches',ids:existing.map(function(m){return m.id})});
+  /* auf Kopie planen */
+  var tmp=applyOps(clone(DB),ops);
+  var groups=(function(){var o={};tmp.teams.forEach(function(t){if(t.sportId===sid)o[t.group||'']=1});return Object.keys(o).sort()})();
+  /* Reihenfolge der Teams zufällig, damit die Paarungsfolge gemischt ist */
+  var order=shuffle(tmp.teams.filter(function(t){return t.sportId===sid}).map(function(t){return t.id}));
+  tmp.teams.sort(function(a,b){return order.indexOf(a.id)-order.indexOf(b.id)});
+  var fields=(w.fields||'').split(',').map(function(x){return x.trim()}).filter(Boolean);if(!fields.length)fields=[''];
+  var gm=makeRR(tmp,sid,groups,w.date,w.start,w.int,fields);
+  var items=gm.slice();
+  if(w.ko!=='none'){
+    var st=toMin(w.start);if(st==null)st=17*60;
+    var slot=Math.ceil(gm.length/fields.length);
+    var F=fields.length,plan=koPlan(sid,groups,w.ko),hf=plan.filter(function(k){return /^Halbfinale/.test(k[0])});
+    var hfRows=hf.length?Math.ceil(hf.length/F):0,hasP3=plan.some(function(k){return /Platz 3/.test(k[0])});
+    plan.forEach(function(k){
+      var row,fi;
+      if(/^Halbfinale/.test(k[0])){var i=hf.indexOf(k);row=Math.floor(i/F);fi=i%F}
+      else if(/Platz 3/.test(k[0])){row=hfRows;fi=F>1?1:0}
+      else{row=hfRows+(hasP3&&F<2?1:0);fi=0}
+      items.push({id:uid(),sportId:sid,date:w.date,time:fromMin(st+(slot+row)*w.int),field:fields[fi],ko:true,round:k[0],home:null,away:null,homeLabel:k[1],awayLabel:k[2],hs:null,as:null,status:'geplant'});
+    });
+  }
+  if(items.length)ops.push({t:'add',col:'matches',items:items});
+  if(!ops.length){toast('Nichts zu tun');return}
+  w.map=null;ui.fSport=sid;ui.fDay='';
+  commit(ops,true);
+  toast(gm.length+' Gruppenspiele'+(items.length>gm.length?' + '+(items.length-gm.length)+' Finalspiele':'')+' erzeugt');
+}
 function admMatches(){
   if(!DB.sports.length)return '<div class="box">Lege zuerst eine Sportart an.</div>';
   var days=allDays();
@@ -3010,12 +3113,7 @@ function admMatches(){
     '<select data-ui="fDay"><option value="">Alle Tage</option>'+days.map(function(d){return '<option value="'+d+'"'+(ui.fDay===d?' selected':'')+'>'+esc(fmtDay(d))+'</option>'}).join('')+'</select>'+
     '<span style="flex:1"></span><button class="btn" data-act="addMatch">+ Gruppenspiel</button><button class="btn" data-act="addMatch" data-v="ko">+ KO-Spiel</button></div></div>';
   var gs=sport(ui.fSport)||DB.sports[0];var ggs=groupsOf(gs.id);
-  var gen='<details class="box"'+(DB.matches.length?'':' open')+'><summary style="cursor:pointer;font-weight:700">'+icon('zauber')+' Gruppenspiele automatisch erzeugen (jeder gegen jeden)</summary><div class="hint" style="margin-top:.6em">Erzeugt alle fehlenden Paarungen. Bestehende Spiele bleiben erhalten. Bei mehreren Gruppen laufen die Gruppen abwechselnd auf den Feldern.</div><div class="grid">'+
-    fld('Sportart','<select id="gSport" data-ui="fSport">'+DB.sports.map(function(s){return '<option value="'+s.id+'"'+(gs.id===s.id?' selected':'')+'>'+esc(s.name)+'</option>'}).join('')+'</select>')+
-    fld('Gruppe','<select id="gGroup"><option value="*">Alle Gruppen</option>'+(ggs.length>1?ggs.map(function(g){return '<option value="'+esc(g)+'">Gruppe '+esc(g)+'</option>'}).join(''):'')+'</select>')+
-    fld('Datum','<input id="gDate" type="date" value="'+esc(gs.date||'')+'">')+fld('Erstes Spiel','<input id="gStart" value="'+esc(fromMin(toMin(gs.time)==null?17*60:toMin(gs.time)))+'">')+
-    fld('Takt (Minuten)','<input id="gInt" type="number" value="20" min="5">')+fld('Felder (kommagetrennt)','<input id="gFields" value="Feld 1, Feld 2">')+
-    '</div><div style="margin-top:.7em"><button class="btn pri" data-act="gen">Spiele erzeugen</button></div></details>';
+  var gen=wizardHTML(gs);
   var list=ms.map(function(m){
     return '<div class="mc s-'+esc(m.status)+'" data-mid="'+m.id+'"><div class="mc-top">'+
       (!ui.fSport?'<select data-col="matches" data-id="'+m.id+'" data-f="sportId" data-rr>'+DB.sports.map(function(x){return '<option value="'+x.id+'"'+(x.id===m.sportId?' selected':'')+'>'+esc(x.name)+'</option>'}).join('')+'</select>':'')+
@@ -3167,11 +3265,8 @@ document.addEventListener('click',function(e){
     case 'addMatch':var sid=ui.fSport||DB.sports[0].id;s=sport(sid);
       commit([{t:'add',col:'matches',items:[{id:uid(),sportId:sid,date:ui.fDay||s.date||'',time:'',field:'',ko:v==='ko',round:'',home:null,away:null,homeLabel:'',awayLabel:'',hs:null,as:null,status:'geplant'}]}],true);break;
     case 'delMatch':commit([{t:'del',col:'matches',ids:[id]}],true);break;
-    case 'gen':var gsid=$('#gSport').value,gg=$('#gGroup').value;var groups=gg==='*'?groupsOf(gsid):[gg];
-      var fields=($('#gFields').value||'').split(',').map(function(x){return x.trim()}).filter(Boolean);
-      var nm=makeRR(DB,gsid,groups,$('#gDate').value,$('#gStart').value,Math.max(1,+$('#gInt').value||20),fields);
-      ui.fSport=gsid;if(nm.length)commit([{t:'add',col:'matches',items:nm}],true);else render();
-      toast(nm.length?nm.length+' Spiele erzeugt':'Keine neuen Paarungen (Teams angelegt?)');break;
+    case 'wzDraw':var w=wzRead();w.map=drawGroups(w.sid,w.n);w.mapN=w.n;ui.wzOpen=true;ui.fSport=w.sid;render();break;
+    case 'wzApply':ui.wzOpen=true;wzApply();break;
     case 'dl':
       if(v==='json'||v==='backup'){download(v==='json'?'data.json':'turnier-backup-'+todayISO()+'.json',JSON.stringify(DB,null,1),'application/json');break}
       var html=buildHtml(v==='stele'?'stele':'web');if(!html){toast('Export nicht möglich');break}
@@ -3189,6 +3284,7 @@ document.addEventListener('change',function(e){
   if(el.id==='importFile'&&el.files&&el.files[0]){
     var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d.sports)throw 0;commit([{t:'replace',db:d}],true);toast('Backup geladen')}catch(err){toast('Datei nicht lesbar')}};r.readAsText(el.files[0]);return;
   }
+  if(el.id==='gSport'){var w0=wzRead();w0.map=null;ui.fSport=el.value;ui.wzOpen=true;render();return}
   if(el.dataset.ui){ui[el.dataset.ui]=el.value;render();return}
   var col=el.dataset.col,id=el.dataset.id,f=el.dataset.f;if(!col||!f)return;
   var v=el.type==='checkbox'?el.checked:el.type==='number'?(el.value===''?null:Number(el.value)):el.value;
